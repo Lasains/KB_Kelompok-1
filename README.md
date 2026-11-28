@@ -64,7 +64,6 @@ KB_Kelompok-01/
 │   └── perceptron_rules.json
 ├── data/                            # Dataset latih & kasus uji
 │   ├── dataset.csv                  # Dataset aktif (default 50 sampel, diganti saat upload CSV)
-│   └── real_scholarship_dataset.csv
 ├── src/                             # Inti AI (Single-Layer Perceptron from scratch)
 │   ├── dataset.py                   # Loader dataset & split 80:20
 │   ├── knowledge.py                 # Loader basis pengetahuan JSON
@@ -78,11 +77,7 @@ KB_Kelompok-01/
 │   └── frontend/                    # Vite + React 18 + TypeScript + Tailwind CSS
 │       ├── src/
 │       └── package.json
-├── docs/                            # Dokumen proyek & artefak desain
-│   ├── Brief UAS KCB.pdf
-│   ├── DESAIN.md                    # Sistem desain resmi Academic Perceptron
-│   ├── PRD.md                       # Product Requirements Document
-│   └── stitch_designs/              # 7 Berkas HTML dan tangkapan layar desain Google Stitch
+├── docs/                            
 ├── start.sh                         # Skrip peluncur otomatis Linux/macOS
 └── start.bat                        # Skrip peluncur otomatis Windows
 ```
@@ -116,6 +111,3 @@ npm run dev
 ```
 
 ---
-
-## 🛡️ Batasan & Keamanan
-Sesuai aturan keamanan proyek, direktori `daftar_pustaka` dan `Dokumen` tidak disentuh atau dimodifikasi.
