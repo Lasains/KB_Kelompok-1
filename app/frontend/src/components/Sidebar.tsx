@@ -41,7 +41,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">ScholarAI</span>
+              <span className="font-headline-sm text-sm font-bold tracking-tight text-on-surface">SIKAP-Beasiswa</span>
               <span className={`text-[10px] uppercase tracking-wider font-code-sm px-1.5 py-0.5 rounded font-semibold ${
                 currentMode === 'lab' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'
               }`}>

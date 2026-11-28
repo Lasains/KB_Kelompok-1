@@ -14,14 +14,12 @@ from app.schemas.perceptron_schema import (
 
 router = APIRouter()
 
-# Load knowledge base configuration (normalization bounds, hyperparameters, label rules)
 kb_config = load_knowledge_config()
 norm_cfg = kb_config["normalization"]["features"]
 hp_cfg = kb_config["model"]["default_hyperparameters"]
 label_cfg = kb_config["eligibility_rules"]["labels"]
 split_cfg = kb_config.get("dataset_split", {"train_ratio": 0.8, "test_ratio": 0.2})
 
-# Global Singleton state for active model and normalizer
 normalizer = MinMaxNormalizer(
     ipk_min=norm_cfg["ipk"]["min"],
     ipk_max=norm_cfg["ipk"]["max"],
@@ -37,7 +35,6 @@ model = SingleLayerPerceptron(
     threshold=hp_cfg["threshold"],
 )
 
-# Pre-train with default dataset on startup
 dataset_cache = get_normalized_dataset(normalizer)
 train_split = [d for d in dataset_cache if d["split"] == "train"]
 test_split = [d for d in dataset_cache if d["split"] == "test"]
@@ -94,7 +91,6 @@ def predict_eligibility(req: PredictRequest):
     label_text = "Layak" if pred == 1 else "Tidak Layak"
     confidence_margin = abs(z)
 
-    # Decision hyperplane formula representation
     formula = f"z = ({model.w1:.4f} * {ipk_norm:.4f}) + ({model.w2:.4f} * {inc_norm:.4f}) + ({model.bias:.4f}) = {z:.4f}"
 
     return {

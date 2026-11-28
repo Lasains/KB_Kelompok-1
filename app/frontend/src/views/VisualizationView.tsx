@@ -8,11 +8,9 @@ interface VisualizationViewProps {
 }
 
 export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState, dataset, history }) => {
-  // Epoch Scrubber state
   const [selectedEpoch, setSelectedEpoch] = useState<number>(history.length > 0 ? history.length - 1 : 1);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
-  // Probe testing coordinate
   const [probeIpk, setProbeIpk] = useState<number>(3.65);
   const [probeIncJt, setProbeIncJt] = useState<number>(2.5);
 
@@ -29,13 +27,11 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
   const activeW2 = currentEpData.w2;
   const activeB = currentEpData.bias;
 
-  // Probe calculation
   const probeIpkNorm = Math.max(0, Math.min(1, (probeIpk - 1.0) / 3.0));
   const probeIncNorm = Math.max(0, Math.min(1, (probeIncJt * 1000000 - 500000) / 9500000));
   const probeZ = (activeW1 * probeIpkNorm) + (activeW2 * probeIncNorm) + activeB;
   const probePred = probeZ >= modelState.threshold ? 1 : 0;
 
-  // Auto-play animation loop
   useEffect(() => {
     let timer: any;
     if (isPlaying) {
@@ -52,10 +48,6 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
     return () => clearInterval(timer);
   }, [isPlaying, history.length]);
 
-  // Compute Decision Boundary Line points
-  // x2_norm = - (w1/w2) * x1_norm - (b/w2)
-  // We want coordinates in actual IPK (1.0 - 4.0) and Income (0.5M - 10.0M)
-  // For SVG Canvas (width: 500, height: 400, padding: 40)
   const svgW = 560;
   const svgH = 420;
   const padL = 60;
@@ -64,19 +56,15 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
   const padB = 50;
 
   const toSvgX = (ipk: number) => {
-    const norm = (ipk - 1.0) / 3.0; // 0 to 1
+    const norm = (ipk - 1.0) / 3.0;
     return padL + norm * (svgW - padL - padR);
   };
 
   const toSvgY = (inc: number) => {
-    const norm = (inc - 500000) / 9500000; // 0 to 1
-    // Y axis is inverted: 0 at bottom, 1 at top
+    const norm = (inc - 500000) / 9500000;
     return svgH - padB - norm * (svgH - padT - padB);
   };
 
-  // Line endpoints:
-  // When x1_norm = 0 (IPK = 1.0) -> x2_norm = - b / w2
-  // When x1_norm = 1 (IPK = 4.0) -> x2_norm = - (w1 + b) / w2
   let p1X = toSvgX(1.0);
   let p1Y = svgH / 2;
   let p2X = toSvgX(4.0);
@@ -95,10 +83,8 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
 
   return (
     <div className="space-y-space-lg">
-      {/* Control Bar */}
       <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center">
-          {/* Epoch Scrubber with Playback */}
           <div className="md:col-span-8 flex flex-col gap-1.5">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-on-surface flex items-center gap-1.5">
@@ -154,7 +140,6 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
             </div>
           </div>
 
-          {/* Quick Stats Capsule */}
           <div className="md:col-span-4 flex items-center justify-end gap-2 text-xs font-code-sm">
             <div className="px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/30">
               <span className="text-secondary font-bold">w₁ = {activeW1.toFixed(4)}</span>
@@ -169,9 +154,7 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
         </div>
       </div>
 
-      {/* Main 2D Scatter Plot & Decision Boundary Canvas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-        {/* Plot Area (8 cols) */}
         <div className="lg:col-span-8 p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
           <div className="flex items-center justify-between pb-space-xs border-b border-outline-variant/20 mb-2">
             <div>
@@ -199,7 +182,6 @@ export const VisualizationView: React.FC<VisualizationViewProps> = ({ modelState
             </div>
           </div>
 
-          {/* SVG Cartesian Graphic */}
           <div className="relative w-full aspect-[4/3] bg-surface-bright rounded-lg overflow-hidden border border-outline-variant/30 flex items-center justify-center">
             <svg className="w-full h-full" viewBox={`0 0 ${svgW} ${svgH}`}>
               <defs>

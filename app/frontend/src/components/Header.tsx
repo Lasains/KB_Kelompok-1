@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="bg-surface-container-lowest border-b border-outline-variant/30 px-space-lg py-3.5 sticky top-0 z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-xs">
       <div>
         <div className="flex items-center gap-2 text-xs font-code-sm text-outline mb-0.5">
-          <span>ScholarAI UNM</span>
+          <span>SIKAP-Beasiswa UNM</span>
           <span>/</span>
           <span className="text-secondary font-semibold uppercase">
             {currentMode === 'student' ? 'Mode Mahasiswa' : 'Mode Lab Panitia'}
@@ -68,9 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
         </h1>
       </div>
 
-      {/* Right Header Status & Controls */}
       <div className="flex items-center gap-2.5 flex-wrap">
-        {/* Mode Tag */}
         <div className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-code-sm font-semibold ${
           currentMode === 'lab'
             ? 'bg-indigo-50 border-indigo-200 text-indigo-900'

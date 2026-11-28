@@ -53,7 +53,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ modelState, onRetrai
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-space-md">
-            {/* Learning Rate */}
             <div>
               <div className="flex justify-between items-center text-xs mb-1">
                 <label className="font-semibold text-on-surface font-label-md">
@@ -77,7 +76,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ modelState, onRetrai
               </span>
             </div>
 
-            {/* Max Epochs */}
             <div>
               <div className="flex justify-between items-center text-xs mb-1">
                 <label className="font-semibold text-on-surface font-label-md">
@@ -98,7 +96,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ modelState, onRetrai
               />
             </div>
 
-            {/* Initial Weights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant/20">
               <div>
                 <label className="block text-xs font-semibold text-on-surface mb-1">Inisial w₁ (IPK)</label>
@@ -132,7 +129,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ modelState, onRetrai
               </div>
             </div>
 
-            {/* Threshold */}
             <div>
               <label className="block text-xs font-semibold text-on-surface mb-1">
                 Ambang Batas Step Function (Threshold θ)

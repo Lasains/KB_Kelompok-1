@@ -1,4 +1,4 @@
-# Academic Perceptron – Sistem Klasifikasi Kelayakan Beasiswa Berbasis Web
+# SIKAP-Beasiswa – SIstem Klasifikasi kelAyakan Penerima-Beasiswa
 
 > **Mata Kuliah**: Kecerdasan Buatan  
 > **Program Studi**: Teknik Komputer, Jurusan Teknik Informatika dan Komputer  

@@ -55,7 +55,6 @@ export function App() {
     }
   ]);
 
-  // Load backend data on startup
   useEffect(() => {
     async function initData() {
       const ds = await fetchDataset();
@@ -111,7 +110,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-background flex font-sans text-on-surface">
-      {/* Sidebar Navigation */}
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -130,7 +128,6 @@ export function App() {
         onLogout={handleLogout}
       />
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         <Header
           activeTab={activeTab}
@@ -143,7 +140,6 @@ export function App() {
         />
 
         <main className="flex-1 p-space-md md:p-space-lg max-w-[1500px] w-full mx-auto">
-          {/* Mode Mahasiswa (Student-Centric Portal) */}
           {currentMode === 'student' && (
             <StudentPortalView
               modelState={modelState}
@@ -151,7 +147,6 @@ export function App() {
             />
           )}
 
-          {/* Mode Lab Panitia (Full Stitch Suite for Committee/Auditors) */}
           {currentMode === 'lab' && (
             <>
               {activeTab === 'dashboard' && (
@@ -199,7 +194,6 @@ export function App() {
         </main>
       </div>
 
-      {/* Committee Authentication Modal */}
       <LoginModal
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}

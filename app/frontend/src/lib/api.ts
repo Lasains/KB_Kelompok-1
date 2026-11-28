@@ -2,7 +2,6 @@ import { DataPoint, ModelState, TrainConfig, TrainResult, PredictResult } from '
 
 const API_BASE = 'http://localhost:8000/api';
 
-// Initial fallback mock data for 50 samples
 export const DEFAULT_SAMPLES: DataPoint[] = [
   { id: 1, nim: '250210502001', nama: 'Ahmad Fauzi', ipk: 3.85, penghasilan: 1200000, ipk_norm: 0.95, penghasilan_norm: 0.0737, label: 1, split: 'train' },
   { id: 2, nim: '250210502002', nama: 'Siti Nurhaliza', ipk: 3.70, penghasilan: 1500000, ipk_norm: 0.90, penghasilan_norm: 0.1053, label: 1, split: 'train' },
@@ -44,7 +43,6 @@ export const DEFAULT_SAMPLES: DataPoint[] = [
   { id: 38, nim: '250210502038', nama: 'Yusuf Mansur', ipk: 3.05, penghasilan: 5200000, ipk_norm: 0.6833, penghasilan_norm: 0.4947, label: 0, split: 'train' },
   { id: 39, nim: '250210502039', nama: 'Zahra Aulia', ipk: 3.48, penghasilan: 2300000, ipk_norm: 0.8267, penghasilan_norm: 0.1895, label: 1, split: 'train' },
   { id: 40, nim: '250210502040', nama: 'Agus Salim', ipk: 2.75, penghasilan: 4000000, ipk_norm: 0.5833, penghasilan_norm: 0.3684, label: 0, split: 'train' },
-  // Test data (10 samples)
   { id: 41, nim: '250210502041', nama: 'Bella Saphira', ipk: 3.84, penghasilan: 1150000, ipk_norm: 0.9467, penghasilan_norm: 0.0684, label: 1, split: 'test' },
   { id: 42, nim: '250210502042', nama: 'Candra Wijaya', ipk: 2.55, penghasilan: 6200000, ipk_norm: 0.5167, penghasilan_norm: 0.60, label: 0, split: 'test' },
   { id: 43, nim: '250210502043', nama: 'Desi Ratnasari', ipk: 3.66, penghasilan: 1950000, ipk_norm: 0.8867, penghasilan_norm: 0.1526, label: 1, split: 'test' },

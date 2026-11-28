@@ -99,7 +99,6 @@ export const DatasetView: React.FC<DatasetViewProps> = ({ dataset, onUploadCsvSu
 
   return (
     <div className="space-y-space-lg">
-      {/* Top Banner & Actions */}
       <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <h2 className="font-headline-sm text-base font-bold text-on-surface flex items-center gap-1.5">
@@ -121,10 +120,8 @@ export const DatasetView: React.FC<DatasetViewProps> = ({ dataset, onUploadCsvSu
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
       <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
-          {/* Search Input */}
           <div>
             <label className="block text-xs font-semibold text-outline mb-1">Cari Nama / NIM</label>
             <div className="relative">
@@ -141,7 +138,6 @@ export const DatasetView: React.FC<DatasetViewProps> = ({ dataset, onUploadCsvSu
             </div>
           </div>
 
-          {/* Filter Split */}
           <div>
             <label className="block text-xs font-semibold text-outline mb-1">Partisi Split</label>
             <select
@@ -155,7 +151,6 @@ export const DatasetView: React.FC<DatasetViewProps> = ({ dataset, onUploadCsvSu
             </select>
           </div>
 
-          {/* Filter Status */}
           <div>
             <label className="block text-xs font-semibold text-outline mb-1">Status Kelayakan</label>
             <select
@@ -171,7 +166,6 @@ export const DatasetView: React.FC<DatasetViewProps> = ({ dataset, onUploadCsvSu
         </div>
       </div>
 
-      {/* Dataset Table */}
       <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
         <div className="flex justify-between items-center mb-3">
           <span className="font-code-sm text-xs font-semibold text-outline">

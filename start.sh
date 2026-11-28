@@ -1,8 +1,8 @@
 #!/bin/bash
-# Script peluncur Academic Perceptron
+# Script peluncur SIKAP-Beasiswa
 
 echo "========================================================"
-echo "   Academic Perceptron - Sistem Klasifikasi Beasiswa    "
+echo " SIKAP-Beasiswa - Sistem Klasifikasi Penerima Beasiswa  "
 echo "        UNM Teknik Komputer 2026 - Kelompok 1           "
 echo "========================================================"
 

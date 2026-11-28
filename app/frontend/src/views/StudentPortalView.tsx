@@ -7,26 +7,19 @@ interface StudentPortalViewProps {
 }
 
 export const StudentPortalView: React.FC<StudentPortalViewProps> = ({ modelState, onRequestOpenLogin }) => {
-  // Student inputs
   const [ipk, setIpk] = useState<number>(3.75);
   const [penghasilan, setPenghasilan] = useState<number>(1800000);
 
-  // Accordion toggle for transparent math
   const [showMathDetails, setShowMathDetails] = useState<boolean>(false);
 
-  // Normalization calculation
   const ipkNorm = Math.max(0, Math.min(1, (ipk - 1.0) / 3.0));
   const incNorm = Math.max(0, Math.min(1, (penghasilan - 500000) / 9500000));
 
-  // Forward pass using pre-trained weights
   const linearZ = (modelState.w1 * ipkNorm) + (modelState.w2 * incNorm) + modelState.bias;
   const isEligible = linearZ >= modelState.threshold;
 
-
-
   return (
     <div className="space-y-space-lg max-w-5xl mx-auto">
-      {/* Hero Welcome Banner */}
       <div className="p-space-md md:p-space-lg rounded-2xl bg-gradient-to-r from-primary-container via-surface-container-high to-surface-container-low text-on-surface border border-outline-variant/30 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
@@ -53,9 +46,7 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({ modelState
         </div>
       </div>
 
-      {/* Main Grid: Input Form (Left) & Result Card (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-        {/* Formulir Input Mahasiswa (7 cols) */}
         <div className="lg:col-span-7 space-y-space-md">
           <div className="p-space-md md:p-space-lg rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
             <div className="flex items-center gap-2 pb-3 border-b border-outline-variant/20 mb-space-md">
@@ -66,7 +57,6 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({ modelState
             </div>
 
             <div className="space-y-space-md">
-              {/* Slider Input 1: IPK */}
               <div className="p-space-md rounded-xl bg-surface-container-low/60 border border-outline-variant/30">
                 <div className="flex justify-between items-center mb-1.5">
                   <label className="text-xs font-bold text-on-surface flex items-center gap-2">
@@ -96,7 +86,6 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({ modelState
                 </div>
               </div>
 
-              {/* Slider Input 2: Penghasilan */}
               <div className="p-space-md rounded-xl bg-surface-container-low/60 border border-outline-variant/30">
                 <div className="flex justify-between items-center mb-1.5">
                   <label className="text-xs font-bold text-on-surface flex items-center gap-2">
@@ -129,7 +118,6 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({ modelState
             </div>
           </div>
 
-          {/* Transparent AI Math Accordion (For Dosen / Oral Exam) */}
           <div className="p-space-md rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
             <button
               onClick={() => setShowMathDetails(!showMathDetails)}
@@ -179,9 +167,7 @@ export const StudentPortalView: React.FC<StudentPortalViewProps> = ({ modelState
           </div>
         </div>
 
-        {/* Hasil Evaluasi & Rekomendasi (5 cols) */}
         <div className="lg:col-span-5 space-y-space-md">
-          {/* Main Result Card */}
           <div className={`p-space-md md:p-space-lg rounded-2xl border shadow-sm transition-all ${
             isEligible
               ? 'bg-emerald-50/80 border-emerald-300'

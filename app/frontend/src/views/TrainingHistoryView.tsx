@@ -36,7 +36,6 @@ export const TrainingHistoryView: React.FC<TrainingHistoryViewProps> = ({ modelS
 
   return (
     <div className="space-y-space-lg">
-      {/* Header Banner & Download Action */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs gap-3">
         <div>
           <h2 className="font-headline-sm text-base font-bold text-on-surface flex items-center gap-1.5">
@@ -56,9 +55,7 @@ export const TrainingHistoryView: React.FC<TrainingHistoryViewProps> = ({ modelS
         </button>
       </div>
 
-      {/* Trajectory Curves Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-        {/* Card 1: Kurva Akurasi & Error */}
         <div className="min-w-0 p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-headline-sm text-xs font-bold text-on-surface uppercase tracking-wider flex items-center gap-1.5">

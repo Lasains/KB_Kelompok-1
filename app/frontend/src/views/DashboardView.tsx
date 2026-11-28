@@ -8,9 +8,8 @@ interface DashboardViewProps {
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, dataset, onNavigate }) => {
-  // Mini simulator state for Live Neural Graph
   const [simIpk, setSimIpk] = useState<number>(3.85);
-  const [simIncomeJt, setSimIncomeJt] = useState<number>(2.1); // in Juta Rupiah
+  const [simIncomeJt, setSimIncomeJt] = useState<number>(2.1);
 
   const incomeRupiah = simIncomeJt * 1000000;
   const ipkNorm = Math.max(0, Math.min(1, (simIpk - 1.0) / 3.0));
@@ -24,9 +23,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
 
   return (
     <div className="space-y-space-lg">
-      {/* 4 Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-        {/* Card 1: Akurasi */}
         <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-outline">
             <span className="font-label-md text-xs font-semibold uppercase">Akurasi Model</span>
@@ -43,7 +40,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
           </p>
         </div>
 
-        {/* Card 2: Status Konvergensi */}
         <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-outline">
             <span className="font-label-md text-xs font-semibold uppercase">Status Konvergensi</span>
@@ -58,7 +54,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
           </p>
         </div>
 
-        {/* Card 3: Bobot Sinaptik */}
         <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-outline">
             <span className="font-label-md text-xs font-semibold uppercase">Bobot Sinaptik (W)</span>
@@ -79,7 +74,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
           </p>
         </div>
 
-        {/* Card 4: Distribusi Data */}
         <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-outline">
             <span className="font-label-md text-xs font-semibold uppercase">Dataset Partisi</span>
@@ -97,7 +91,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
         </div>
       </div>
 
-      {/* Live Neural Graph Architecture Card */}
       <div className="p-space-md md:p-space-lg rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-space-sm border-b border-outline-variant/20 gap-2 mb-space-md">
           <div>
@@ -117,9 +110,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
           </span>
         </div>
 
-        {/* Mini Simulator Controls */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md p-space-md rounded-lg bg-surface-container-low/60 border border-outline-variant/30 mb-space-md">
-          {/* Slider X1 */}
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-on-surface flex items-center gap-1">
@@ -146,7 +137,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
             </div>
           </div>
 
-          {/* Slider X2 */}
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-on-surface flex items-center gap-1">
@@ -173,7 +163,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ modelState, datase
             </div>
           </div>
 
-          {/* Output Display Card */}
           <div className={`flex flex-col justify-center p-space-sm rounded-lg border transition-all ${
             isEligible
               ? 'bg-emerald-50/80 border-emerald-300 text-emerald-900'

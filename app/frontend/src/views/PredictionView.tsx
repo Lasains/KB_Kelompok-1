@@ -16,7 +16,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
 
   const isIdentityFilled = nim.trim().length > 0 && nama.trim().length > 0;
 
-  // Live normalizer preview
   const ipkNorm = Math.max(0, Math.min(1, (ipk - 1.0) / 3.0));
   const incNorm = Math.max(0, Math.min(1, (penghasilan - 500000) / 9500000));
   const liveZ = (modelState.w1 * ipkNorm) + (modelState.w2 * incNorm) + modelState.bias;
@@ -45,7 +44,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
   return (
     <div className="space-y-space-lg">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-        {/* Left Column: Form Evaluasi (7 cols) */}
         <div className="lg:col-span-7 space-y-space-md">
           <div className="p-space-md md:p-space-lg rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
             <div className="flex items-center gap-2 pb-space-sm border-b border-outline-variant/20 mb-space-md">
@@ -85,7 +83,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
                 </div>
               </div>
 
-              {/* Input X1: IPK */}
               <div className="p-space-sm rounded-lg bg-surface-container-low/50 border border-outline-variant/20">
                 <div className="flex justify-between items-center mb-1">
                   <label className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
@@ -112,7 +109,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
                 </div>
               </div>
 
-              {/* Input X2: Penghasilan */}
               <div className="p-space-sm rounded-lg bg-surface-container-low/50 border border-outline-variant/20">
                 <div className="flex justify-between items-center mb-1">
                   <label className="text-xs font-semibold text-on-surface flex items-center gap-1.5">
@@ -139,7 +135,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex gap-space-sm pt-2">
                 <button
                   type="submit"
@@ -160,7 +155,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
             </form>
           </div>
 
-          {/* Normalization Reference Card */}
           <div className="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs">
             <h3 className="font-headline-sm text-xs font-bold text-on-surface uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <span className="material-symbols-outlined text-secondary text-base">tune</span>
@@ -181,7 +175,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
           </div>
         </div>
 
-        {/* Right Column: Breakdown & Hasil Keputusan (5 cols) */}
         <div className="lg:col-span-5 space-y-space-md">
           {!isIdentityFilled ? (
             <div className="p-space-lg rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant/50 shadow-xs text-center space-y-2">
@@ -205,7 +198,6 @@ export const PredictionView: React.FC<PredictionViewProps> = ({ modelState }) =>
             </div>
           ) : (
             <>
-              {/* Decision Result Card */}
               <div className={`p-space-md md:p-space-lg rounded-xl border shadow-sm transition-all ${
                 result.prediction === 1
                   ? 'bg-emerald-50/70 border-emerald-300'

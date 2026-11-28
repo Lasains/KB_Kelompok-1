@@ -47,7 +47,6 @@ class SingleLayerPerceptron:
         self.history = []
         converged = False
 
-        # Epoch 0: Record initial state before updates
         epoch0_train_acc, epoch0_train_errs = self._evaluate(train_data)
         self.history.append({
             "epoch": 0,
@@ -75,17 +74,14 @@ class SingleLayerPerceptron:
                 x2 = sample["penghasilan_norm"]
                 target = int(sample["label"])
 
-                # Forward pass
                 z = self.compute_linear(x1, x2)
                 pred = self.activate(z)
                 error = target - pred
 
-                # Gradients / weight updates
                 delta_w1 = self.learning_rate * error * x1
                 delta_w2 = self.learning_rate * error * x2
                 delta_b = self.learning_rate * error
 
-                # Update weights
                 w1_before = self.w1
                 w2_before = self.w2
                 b_before = self.bias
