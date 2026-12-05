@@ -9,7 +9,7 @@ env/
 # Node / Frontend
 node_modules/
 app/frontend/node_modules/
-app/frontend/dist/
+
 *.tsbuildinfo
 
 # Vercel
