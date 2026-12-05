@@ -21,8 +21,6 @@ Output sistem berupa klasifikasi biner:
 - **1 (Layak)**: $z \ge 0$
 - **0 (Tidak Layak)**: $z < 0$
 
-Sistem desain diimplementasikan sesuai acuan resmi **Google Stitch** dan [DESAIN.md](docs/DESAIN.md) (*Academic Perceptron*).
-
 ---
 
 ## 🚀 Fitur Utama
