@@ -1,0 +1,14 @@
+node_modules
+app/frontend/node_modules
+app/frontend/dist
+*.tsbuildinfo
+venv
+.venv
+__pycache__
+*.pyc
+.git
+.vercel
+*.ipynb
+docs
+start.bat
+start.sh

@@ -19,8 +19,11 @@ app.add_middleware(
 app.include_router(api_router, prefix="/api")
 
 @app.get("/")
+@app.get("/api")
+@app.get("/api/health")
 def root():
     return {
+        "status": "ok",
         "message": "SIKAP-Beasiswa API is running",
         "documentation": "/docs",
         "version": "1.0.0"

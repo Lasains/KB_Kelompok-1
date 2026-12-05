@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Node / Frontend
+node_modules/
+app/frontend/node_modules/
+app/frontend/dist/
+*.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/
+*.log

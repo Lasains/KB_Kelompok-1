@@ -1,6 +1,6 @@
 import { DataPoint, ModelState, TrainConfig, TrainResult, PredictResult } from '../types/perceptron';
 
-const API_BASE = 'http://localhost:8000/api';
+const API_BASE = import.meta.env.VITE_API_BASE || '/api';
 
 export const DEFAULT_SAMPLES: DataPoint[] = [
   { id: 1, nim: '250210502001', nama: 'Ahmad Fauzi', ipk: 3.85, penghasilan: 1200000, ipk_norm: 0.95, penghasilan_norm: 0.0737, label: 1, split: 'train' },
